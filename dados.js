@@ -34,6 +34,17 @@ window.PORTFOLIO = {
     { titulo: "Análise e Desenvolvimento de Sistemas", lugar: "UniRitter" }
   ],
 
+  /* Mapa de fases (a última pode ser a "próxima fase") */
+  jornada: [
+    { quando: "2023", titulo: "Freelas de UX/UI", texto: "Apps do setor de saúde, da pesquisa ao protótipo." },
+    { quando: "2026", titulo: "Nasce o Azuki & Pixel", texto: "Estúdio próprio de apps e jogos para Android." },
+    { quando: "2026", titulo: "VendaFácil na loja", texto: "Publicado na Google Play, com assinatura Pro." },
+    { quando: "nov 2026", titulo: "IdleHub v1.1", texto: "Navegador multi-contas com atualização automática." },
+    { quando: "nov 2026", titulo: "Restaurant Empire", texto: "Entra em teste fechado na Google Play." },
+    { quando: "dez 2026", titulo: "Little Cozy World", texto: "Bichinho virtual com widget, em teste fechado." },
+    { quando: "próxima fase", titulo: "Cofrinho e Pixel Horde", texto: "Prontos para chegar à Google Play.", futuro: true }
+  ],
+
   processo: [
     { etapa: "Descoberta", sai: "Problema mapeado, jornada do usuário e hipóteses" },
     { etapa: "Definição", sai: "Fluxos, arquitetura de informação e wireframes" },

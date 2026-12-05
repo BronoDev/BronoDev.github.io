@@ -1,5 +1,5 @@
 /*
-  Dados do portfólio. As 5 versões do site leem este arquivo.
+  Dados do portfólio. O site (index.html) lê este arquivo.
 
   Para adicionar um projeto: copie um bloco de "projetos", troque os textos
   e coloque as imagens em img/. A ordem da lista é a ordem no site.
@@ -102,7 +102,7 @@ window.PORTFOLIO = {
         "Contas e configurações ficam separadas do programa e sobrevivem às atualizações"
       ],
       tech: ["Windows", "Auto-update", "GitHub Releases"],
-      icone: "", banner: "", telas: [],
+      icone: "img/idlehub-icon.png", banner: "", telas: [], pixel: true,
       links: [{ t: "Baixar", u: "https://github.com/BronoDev/idlehub-releases/releases/latest" }]
     },
     {

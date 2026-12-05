@@ -14,4 +14,8 @@ O site lê os projetos de **`dados.js`**. Para incluir um projeto novo:
 
 Campos que podem ficar vazios: `icone`, `banner`, `telas`, `links`, `repo`. Sem imagem, o site desenha a capa com as iniciais e a cor do projeto.
 
+O mapa de fases vem de `jornada`, também em `dados.js`. A última fase com `futuro: true` aparece como "?".
+
+Cada projeto tem um link direto pelo `id`: `https://bronodev.github.io/?p=cozy`. O botão LINK na janela do projeto copia esse endereço.
+
 Sem build: é HTML, CSS e JavaScript puros, servidos pelo GitHub Pages.

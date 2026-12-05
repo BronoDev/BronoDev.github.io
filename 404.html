@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game over · BronoDev</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#24172e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 8 8%27 shape-rendering=%27crispEdges%27%3E%3Cpath d=%27M1 0h6v8h-6z%27 fill=%27%23ef5a43%27/%3E%3Cpath d=%27M2 1h4v3h-4z%27 fill=%27%2324172e%27/%3E%3Cpath d=%27M2 5h1v1h-1zM5 5h1v1h-1z%27 fill=%27%23fff4dc%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#24172e;color:#fff4dc;font:17px/1.6 "Rubik",system-ui,sans-serif;text-align:center;padding:24px;background-image:repeating-linear-gradient(#0000 0 3px,#00000030 3px 4px)}
+main{max-width:520px}
+svg{width:96px;height:96px;margin-bottom:12px;animation:bob 1.2s steps(2) infinite}
+h1{font:700 clamp(48px,12vw,96px)/1 "Pixelify Sans",monospace;margin:0 0 10px;color:#ef5a43;text-shadow:5px 5px 0 #000}
+p{margin:0 0 8px;color:#d9cfe6}
+.code{font:700 18px "Pixelify Sans",monospace;color:#ffcf4a;margin-bottom:26px}
+a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;font:700 19px "Pixelify Sans",monospace;text-decoration:none;background:#ffcf4a;color:#24172e;box-shadow:0 0 0 3px #000,4px 4px 0 3px #000;margin-top:18px}
+a:hover{background:#ffe07d}
+.blink{animation:blink 1s steps(2) infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h6v1h1v1h1v10h-1v-1h-1v1h-2v-1h-2v1h-2v-1h-1v1h-1v-10h1v-1h1z" fill="#b48cff"/><path d="M3 3h2v3h-2zM7 3h2v3h-2z" fill="#fff4dc"/><path d="M4 4h1v2h-1zM8 4h1v2h-1z" fill="#24172e"/></svg>
+  <h1>GAME OVER</h1>
+  <p class="code">ERRO 404 · FASE NÃO ENCONTRADA</p>
+  <p>Este caminho não existe ou o cartucho mudou de lugar.</p>
+  <a href="/">▶ Continuar <span class="blink">_</span></a>
+</main>
+</body>
+</html>

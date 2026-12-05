@@ -9,6 +9,12 @@
 <meta property="og:title" content="Bruno Bruneli · BronoDev">
 <meta property="og:description" content="Apps Android, jogos e interfaces, do design ao Google Play.">
 <meta property="og:image" content="https://bronodev.github.io/img/cozy-banner.webp">
+<meta property="og:url" content="https://bronodev.github.io/">
+<meta property="og:type" content="profile">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://bronodev.github.io/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Bruno Bruneli de Souza","alternateName":"BronoDev","url":"https://bronodev.github.io/","jobTitle":"Desenvolvedor front-end e mobile · Product Designer (UX/UI)","address":{"@type":"PostalAddress","addressRegion":"RS","addressCountry":"BR"},"sameAs":["https://github.com/BronoDev","https://www.linkedin.com/in/brono/","https://azukipixel.github.io/"]}</script>
+<script>try{const t=localStorage.getItem("bd-tema");if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add("js")</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 8 8%27 shape-rendering=%27crispEdges%27%3E%3Cpath d=%27M1 0h6v8h-6z%27 fill=%27%23ef5a43%27/%3E%3Cpath d=%27M2 1h4v3h-4z%27 fill=%27%2324172e%27/%3E%3Cpath d=%27M2 5h1v1h-1zM5 5h1v1h-1z%27 fill=%27%23fff4dc%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
@@ -47,6 +53,9 @@ h1,h2,h3,h4,.pf{font-family:"Pixelify Sans",monospace;line-height:1.05;letter-sp
 .hearts svg{width:18px;height:16px}
 .snd{all:unset;cursor:pointer;font:500 14px "Pixelify Sans";padding:4px 8px;background:light-dark(#ffffffa6,#ffffff14)}
 .snd[aria-pressed=true]{background:var(--sun);color:var(--ink)}
+.snd:hover{box-shadow:inset 0 0 0 2px var(--sun)}
+.snd svg{width:14px;height:14px;vertical-align:-2px;margin-right:5px}
+.hudr .snd{display:inline-flex;align-items:center;min-height:30px}
 
 /* scene */
 .scene{position:relative;background:linear-gradient(var(--sky2),var(--sky) 70%);overflow:hidden;isolation:isolate}
@@ -184,6 +193,7 @@ h1,h2,h3,h4,.pf{font-family:"Pixelify Sans",monospace;line-height:1.05;letter-sp
 .win .bar span{flex:1}
 .win .bar button{all:unset;cursor:pointer;width:28px;height:24px;display:grid;place-items:center;background:#fff;color:var(--ink);font:700 13px "Pixelify Sans";text-shadow:none;box-shadow:inset -3px -3px 0 #0002,0 0 0 2px var(--ink)}
 .win .bar button:hover{background:var(--sun)}
+.win .bar button.cp{width:auto;padding:0 8px}
 .win .body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);padding:clamp(18px,3vw,34px)}
 .win h3{font-size:clamp(28px,3.4vw,42px);margin:0 0 14px;display:flex;align-items:center;gap:14px}
 .win h3 img{width:52px;height:52px;border-radius:12px;box-shadow:0 0 0 3px var(--ink)}
@@ -206,10 +216,34 @@ h1,h2,h3,h4,.pf{font-family:"Pixelify Sans",monospace;line-height:1.05;letter-sp
 .shots figcaption{grid-column:1/-1;font:500 13px "Pixelify Sans";color:#7a6a86}
 
 /* zoom */
-dialog{border:0;padding:0;background:transparent;overflow:visible;max-width:min(92vw,460px)}
+dialog{border:0;padding:0;background:transparent;overflow:visible;color:inherit}
 dialog::backdrop{background:#14101ce6}
-dialog img{display:block;max-height:86vh;width:auto;max-width:100%;box-shadow:0 0 0 4px var(--cream),0 0 0 8px var(--ink)}
-dialog button{position:absolute;top:-16px;right:-16px;width:36px;height:36px;border:0;background:var(--sun);font:700 18px "Pixelify Sans";cursor:pointer;box-shadow:0 0 0 3px var(--ink)}
+#zoom{max-width:min(92vw,460px)}
+#zoom img{display:block;max-height:80vh;width:auto;max-width:100%;margin:0 auto;box-shadow:0 0 0 4px var(--cream),0 0 0 8px var(--ink)}
+.x{position:absolute;top:-16px;right:-16px;width:36px;height:36px;border:0;background:var(--sun);color:var(--ink);font:700 18px "Pixelify Sans";cursor:pointer;box-shadow:0 0 0 3px var(--ink)}
+.znav{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:18px;font:700 16px "Pixelify Sans";color:var(--cream)}
+.znav button{border:0;width:44px;height:40px;background:var(--cream);color:var(--ink);font:700 16px "Pixelify Sans";cursor:pointer;box-shadow:0 0 0 3px var(--ink),3px 3px 0 3px #0008}
+.znav button:hover{background:var(--sun)}
+#trofd{width:min(92vw,560px)}
+#trofd .panel{color:#f4ecff;max-height:86vh;overflow:auto}
+#trofd .panel>p{margin:0 0 16px;color:#cfc4dd;font-size:15px}
+.trofs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.trofs div{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;background:#ffffff0d;padding:10px}
+.trofs svg{width:34px;height:34px}
+.trofs b{display:block;font:700 15px "Pixelify Sans";color:var(--sun)}
+.trofs small{display:block;font-size:13px;color:#cfc4dd;line-height:1.3}
+.trofs .lk{opacity:.5}.trofs .lk b{color:#cfc4dd}.trofs .lk svg{filter:grayscale(1)}
+.prog{height:12px;background:#ffffff1a;margin:0 0 16px;overflow:hidden}
+.prog i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--sun) 0 10px,#d99a1a 10px 12px);transform-origin:left}
+
+/* reveal on scroll: only opacity/transform, stepped for a pixel feel */
+.js .rv{opacity:0;transform:translate3d(0,18px,0)}
+.js .rv.vis{opacity:1;transform:none;transition:opacity .45s steps(5),transform .45s steps(5);transition-delay:var(--d,0s)}
+
+/* where the player is on the map */
+.lvl.here .node{background:var(--sun);box-shadow:0 0 0 4px var(--ink),5px 5px 0 4px #0006,0 0 0 10px #ffcf4a40}
+.lvl.here .node svg{width:36px;height:48px;animation:bob 1.2s steps(2) infinite}
+.here-t{display:inline-block;margin-top:6px;font:700 12px "Pixelify Sans";background:var(--sun);color:var(--ink);padding:1px 6px}
 
 /* character sheet */
 .stone{background-color:var(--stone);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='32' shape-rendering='crispEdges'%3E%3Cg fill='%23000' fill-opacity='.16'%3E%3Crect y='0' width='64' height='2'/%3E%3Crect y='16' width='64' height='2'/%3E%3Crect x='20' y='2' width='2' height='14'/%3E%3Crect x='52' y='18' width='2' height='14'/%3E%3C/g%3E%3C/svg%3E");color:#f4ecff}
@@ -265,7 +299,10 @@ footer p.d{max-width:52ch;margin:0 auto 24px;color:#d9cfe6}
 .totop{position:fixed;right:18px;bottom:18px;z-index:9;width:48px;height:48px;display:grid;place-items:center;background:var(--sun);color:var(--ink);text-decoration:none;font:700 18px "Pixelify Sans";box-shadow:0 0 0 3px var(--ink),4px 4px 0 3px #0006;opacity:0;pointer-events:none;transition:opacity .2s}
 .totop.on{opacity:1;pointer-events:auto}
 .coinfx{position:fixed;top:-20px;width:16px;height:16px;background:var(--sun);box-shadow:inset -3px -3px 0 #d99a1a,0 0 0 2px var(--ink);z-index:20;pointer-events:none;animation:fall 1.6s steps(16) forwards}
-.toast{position:fixed;left:50%;top:20px;transform:translateX(-50%);z-index:21;font:700 20px "Pixelify Sans";background:var(--cream);color:var(--ink);padding:10px 16px;box-shadow:0 0 0 3px var(--ink),5px 5px 0 3px #0006;text-align:center}
+.toast{position:fixed;left:50%;top:20px;transform:translateX(-50%);z-index:21;font:700 20px "Pixelify Sans";background:var(--cream);color:var(--ink);padding:10px 16px;box-shadow:0 0 0 3px var(--ink),5px 5px 0 3px #0006;text-align:center;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 32px);animation:drop .25s steps(3)}
+.toast svg{width:34px;height:34px;flex:none}
+.toast span{text-align:left;line-height:1.15}
+.toast small{display:block;font:500 13px "Pixelify Sans";color:#7b2a66}
 
 @keyframes blink{50%{opacity:0}}
 @keyframes pulse{50%{opacity:.3}}
@@ -276,6 +313,7 @@ footer p.d{max-width:52ch;margin:0 auto 24px;color:#d9cfe6}
 @keyframes load{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes drift{from{transform:translate3d(-180px,0,0)}to{transform:translate3d(var(--w,1600px),0,0)}}
 @keyframes fall{to{transform:translate3d(0,110vh,0)}}
+@keyframes drop{from{transform:translate(-50%,-80px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.boot{display:none}}
 @media(max-width:1000px){.map{grid-template-columns:1fr;gap:16px;padding-top:0}.map::before{left:34px;right:auto;top:20px;bottom:20px;width:8px;height:auto;background:repeating-linear-gradient(var(--sun) 0 10px,#0000 10px 20px)}.lvl{display:grid;grid-template-columns:72px minmax(0,1fr);gap:18px;text-align:left;align-items:center;padding:0}.lvl .node{margin:18px 0 0}}
 @media(max-width:900px){.hero,.sheet,.win .body{grid-template-columns:1fr}.console{margin:0 auto 70px}.inv{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .left{padding-bottom:120px}.credits{grid-template-columns:1fr}}
@@ -289,7 +327,7 @@ footer p.d{max-width:52ch;margin:0 auto 24px;color:#d9cfe6}
   <header class="hud">
     <a class="logo" href="#topo"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 0h6v8h-6z" fill="#ef5a43"/><path d="M2 1h4v3h-4z" fill="#fff4dc"/><path d="M2 5h1v1h-1zM5 5h1v1h-1z" fill="#ffcf4a"/></svg>BronoDev</a>
     <nav aria-label="Seções"><a href="#fases">Fases</a><a href="#cartuchos">Cartuchos</a><a href="#ficha">Ficha</a><a href="#contato">Contato</a></nav>
-    <div class="hudr"><span class="hearts" id="hearts" aria-hidden="true"></span><span class="coins" id="coins" title="Projetos no portfólio"><span class="coin"></span></span><button class="snd" id="snd" aria-pressed="false">♪ SOM</button></div>
+    <div class="hudr"><span class="hearts" id="hearts" aria-hidden="true"></span><span class="coins" id="coins" title="Projetos no portfólio"><span class="coin"></span></span><button class="snd" id="trof" aria-haspopup="dialog" title="Troféus do visitante"><svg viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 1h6v4h-1v1h-1v1h1v1h1v1h-6v-1h1v-1h1v-1h-1v-1h-1zM0 2h2v2h-1v-1h-1zM8 2h2v1h-1v1h-1z" fill="#ffcf4a"/><path d="M2 8h6v1h-6z" fill="#d99a1a"/></svg><span id="trofn">0/8</span></button><button class="snd" id="tema" aria-label="Alternar dia e noite"></button><button class="snd" id="snd" aria-pressed="false">♪ SOM</button></div>
   </header>
   <div class="hero">
     <div class="left">
@@ -319,35 +357,35 @@ footer p.d{max-width:52ch;margin:0 auto 24px;color:#d9cfe6}
 </div>
 
 <section class="band dirt" id="fases" style="padding-bottom:40px"><div class="in">
-  <div class="sec-h"><h2><small>MUNDO 1</small>Mapa de fases</h2><p>De freelas de UX/UI ao meu próprio estúdio: cada bandeira é uma fase concluída.</p></div>
+  <div class="sec-h rv"><h2><small>MUNDO 1</small>Mapa de fases</h2><p>De freelas de UX/UI ao meu próprio estúdio: cada bandeira é uma fase concluída.</p></div>
   <div class="map" id="map"></div>
 </div></section>
 
 <section class="band dirt" id="cartuchos" style="padding-top:24px"><div class="in">
-  <div class="sec-h"><h2><small>SELEÇÃO DE JOGO</small>Cartuchos</h2><p>Cada projeto é um cartucho. Escolha um ou use <span class="keys"><kbd>◀</kbd><kbd>▶</kbd></span> no teclado para trocar o que aparece no console.</p></div>
+  <div class="sec-h rv"><h2><small>SELEÇÃO DE JOGO</small>Cartuchos</h2><p>Cada projeto é um cartucho. Escolha um ou use <span class="keys"><kbd>◀</kbd><kbd>▶</kbd></span> no teclado para trocar o que aparece no console.</p></div>
   <div class="tabs" id="tabs" role="group" aria-label="Filtrar cartuchos"></div>
-  <div class="shelf" id="shelf"></div>
+  <div class="shelf rv" id="shelf"></div>
   <article class="win" id="detail"></article>
 </div></section>
 
 <section class="band stone" id="ficha"><div class="in">
-  <div class="sec-h"><h2><small>STATUS</small>Ficha do jogador</h2><p style="color:#d9cfe6">Atributos, conquistas e o jeito como eu trabalho.</p></div>
+  <div class="sec-h rv"><h2><small>STATUS</small>Ficha do jogador</h2><p style="color:#d9cfe6">Atributos, conquistas e o jeito como eu trabalho.</p></div>
   <div class="sheet">
-    <div class="panel">
+    <div class="panel rv">
       <div class="who"><div class="portrait"><svg id="sprite2" viewBox="0 0 12 16" shape-rendering="crispEdges" aria-hidden="true"></svg></div><div><h4 id="nome2"></h4><p id="classe"></p></div></div>
       <div class="lvlbar"><b>XP</b><span><i id="xp"></i></span><b id="xpn"></b></div>
       <div id="stats"></div>
       <h3 style="margin-top:22px">Conquistas</h3><div class="ach" id="ach"></div>
       <div class="mission"><h3>Missão atual</h3><p id="disp"></p><a class="btn" id="aceitar">▶ Aceitar missão</a></div>
     </div>
-    <div class="panel"><h3>História</h3><div class="bio" id="bio"></div><h3 style="margin-top:22px">Como eu jogo</h3><ol class="quest" id="proc"></ol></div>
+    <div class="panel rv" style="--d:.1s"><h3>História</h3><div class="bio" id="bio"></div><h3 style="margin-top:22px">Como eu jogo</h3><ol class="quest" id="proc"></ol></div>
   </div>
   <h2 style="font-size:clamp(28px,3vw,38px);margin:52px 0 0;text-shadow:4px 4px 0 #0006">Inventário</h2>
   <div class="inv" id="inv"></div>
 </div></section>
 
 <footer class="band" id="contato"><div class="in">
-  <h2>Continuar?</h2>
+  <h2 class="rv">Continuar?</h2>
   <div class="count" id="count" aria-hidden="true">9</div>
   <p class="coin-msg">INSIRA UMA MENSAGEM</p>
   <p class="d" id="disp2"></p>
@@ -356,7 +394,8 @@ footer p.d{max-width:52ch;margin:0 auto 24px;color:#d9cfe6}
   <p class="end">© <span id="ano"></span> Bruno Bruneli de Souza · feito pixel por pixel · dica: <kbd>↑↑↓↓←→←→BA</kbd></p>
 </div></footer>
 <a class="totop" id="totop" href="#topo" aria-label="Voltar ao topo">▲</a>
-<dialog id="zoom"><img id="zimg" alt=""><button id="zclose" aria-label="Fechar">×</button></dialog>
+<dialog id="zoom" aria-label="Tela ampliada"><img id="zimg" alt=""><button class="x" id="zclose" aria-label="Fechar">×</button><div class="znav"><button id="zprev" aria-label="Tela anterior">◀</button><span id="zn"></span><button id="znext" aria-label="Próxima tela">▶</button></div></dialog>
+<dialog id="trofd" aria-labelledby="trofh"><div class="panel"><h3 id="trofh">Troféus do visitante</h3><p>Explore o site para desbloquear. Eles ficam salvos neste navegador.</p><div class="prog"><i id="trofp"></i></div><div class="trofs" id="trofs"></div><button class="x" id="tclose" aria-label="Fechar">×</button></div></dialog>
 
 <script src="dados.js"></script>
 <script>
@@ -367,7 +406,32 @@ const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 /* sound: tiny square-wave blips, off by default */
 let snd=false,ac=null;
 const blip=(f=660,t=.06)=>{if(!snd)return;ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type="square";o.frequency.value=f;g.gain.value=.04;o.connect(g).connect(ac.destination);o.start();o.frequency.setValueAtTime(f*1.5,ac.currentTime+t/2);o.stop(ac.currentTime+t)};
-$("snd").onclick=e=>{snd=!snd;e.currentTarget.setAttribute("aria-pressed",snd);blip(880,.08)};
+$("snd").onclick=e=>{snd=!snd;e.currentTarget.setAttribute("aria-pressed",snd);blip(880,.08);if(snd)unlock("som")};
+
+/* toasts, one at a time */
+const tq=[];let tOn=false;
+const toast=(html,ms=2600)=>{tq.push([html,ms]);if(!tOn)nextToast()};
+function nextToast(){const it=tq.shift();if(!it){tOn=false;return}tOn=true;const t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.innerHTML=it[0];document.body.append(t);setTimeout(()=>{t.remove();nextToast()},it[1])}
+
+/* visitor trophies, saved in this browser */
+const TROF=`<svg viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 1h6v4h-1v1h-1v1h1v1h1v1h-6v-1h1v-1h1v-1h-1v-1h-1z" fill="#ffcf4a"/><path d="M0 2h2v2h-1v-1h-1zM8 2h2v1h-1v1h-1z" fill="#ffcf4a"/><path d="M3 2h1v2h-1z" fill="#fff3b0"/><path d="M2 8h6v1h-6z" fill="#d99a1a"/></svg>`;
+const ACH=[["start","Aperte start","Troque o cartucho do console."],["todos","Colecionador",`Veja os ${P.length} cartuchos.`],["pulo","Pulo duplo","Faça o bonequinho pular 5 vezes."],["som","Ouvido de ouro","Ligue o som."],["tema","Coruja","Troque entre dia e noite."],["lupa","Olho de lince","Amplie uma tela de projeto."],["fim","Até o fim","Chegue ao Continuar?"],["konami","Código secreto","Digite ↑↑↓↓←→←→BA."]];
+let got=new Set();try{got=new Set(JSON.parse(localStorage.getItem("bd-conq")||"[]"))}catch(e){}
+function drawTrof(){
+  const k=ACH.filter(a=>got.has(a[0])).length;
+  $("trofn").textContent=`${k}/${ACH.length}`;$("trofp").style.transform=`scaleX(${k/ACH.length})`;
+  $("trofs").innerHTML=ACH.map(([id,t,h])=>`<div class="${got.has(id)?"":"lk"}">${TROF}<span><b>${got.has(id)?E(t):"???"}</b><small>${E(h)}</small></span></div>`).join("");
+}
+function unlock(id){
+  if(got.has(id))return;got.add(id);try{localStorage.setItem("bd-conq",JSON.stringify([...got]))}catch(e){}
+  drawTrof();const a=ACH.find(x=>x[0]===id);
+  toast(`${TROF}<span><small>TROFÉU DESBLOQUEADO</small>${E(a[1])}</span>`);
+  [784,988,1175].forEach((f,i)=>setTimeout(()=>blip(f,.08),i*80));
+}
+drawTrof();
+$("trof").onclick=()=>{drawTrof();$("trofd").showModal();blip(700)};
+$("tclose").onclick=()=>$("trofd").close();
+$("trofd").addEventListener("click",e=>{if(e.target===$("trofd"))$("trofd").close()});
 
 /* sprite */
 const MAP=["...hhhhhh...","..hhhhhhhh..","..hhssssshh.","..hseesesh..","..ssssssss..","...ssmmss...","....ssss....","..rrrrrrrr..",".rrrrwwrrrr.",".srrrrrrrrs.",".srrrrrrrrs.","..dddddddd..","..pppppppp..","..ppp..ppp..","..ppp..ppp..",".bbbb..bbbb."];
@@ -376,8 +440,8 @@ const sprite=MAP.flatMap((row,y)=>[...row].map((c,x)=>c==="."?"":`<rect x="${x}"
 $("sprite").innerHTML=sprite;$("sprite2").innerHTML=sprite;
 const heart=`<svg viewBox="0 0 9 8" shape-rendering="crispEdges"><path d="M1 0h2v1h1v1h1v-1h1v-1h2v1h1v3h-1v1h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-1h-1v-3h1z" fill="#24172e"/><path d="M1 1h2v1h1v1h1v-1h1v-1h2v3h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1z" fill="#ef5a43"/><path d="M2 2h1v1h-1z" fill="#fff"/></svg>`;
 $("hearts").innerHTML=heart.repeat(3);
-const sayings=["bora jogar?","press start!","+1 cartucho","sem bugs hoje","café = mana"];let si=0;
-$("dev").onclick=()=>{const v=$("dev");v.classList.remove("jump");void v.offsetWidth;v.classList.add("jump");$("bubble").textContent=sayings[si=(si+1)%sayings.length];blip(520,.12)};
+const sayings=["bora jogar?","press start!","+1 cartucho","sem bugs hoje","café = mana"];let si=0,jumps=0;
+$("dev").onclick=()=>{if(++jumps===5)unlock("pulo");const v=$("dev");v.classList.remove("jump");void v.offsetWidth;v.classList.add("jump");$("bubble").textContent=sayings[si=(si+1)%sayings.length];blip(520,.12)};
 
 /* static pixel landscape, redrawn only when the width changes */
 const isNight=()=>{const t=document.documentElement.dataset.theme;return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches};
@@ -399,6 +463,13 @@ function scene(){
   document.documentElement.style.setProperty("--w",(W+40)+"px");
 }
 const sro=new ResizeObserver(scene);sro.observe(document.querySelector(".scene"));
+/* day / night switch, remembered */
+const SUN=`<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 0h4v1h1v1h1v4h-1v1h-1v1h-4v-1h-1v-1h-1v-4h1v-1h1z" fill="#ffcf4a"/><path d="M2 2h2v2h-2z" fill="#fff3b0"/></svg>`;
+const MOON=`<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 0h4v1h1v1h1v4h-1v1h-1v1h-4v-1h-1v-1h-1v-4h1v-1h1z" fill="#fff4dc"/><path d="M4 1h3v1h1v4h-1v1h-3z" fill="#2c2756"/></svg>`;
+const setTema=()=>{const n=isNight();$("tema").innerHTML=(n?MOON:SUN)+(n?"NOITE":"DIA");$("tema").title=n?"Mudar para o dia":"Mudar para a noite"};
+setTema();
+$("tema").onclick=()=>{const t=isNight()?"light":"dark";document.documentElement.dataset.theme=t;try{localStorage.setItem("bd-tema",t)}catch(e){}lastW=0;scene();setTema();blip(t==="dark"?392:880,.1);unlock("tema")};
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{lastW=0;scene();setTema()});
 /* clouds: composited HTML layers; only transform animates */
 const cloudSvg=`<svg viewBox="0 0 22 8" shape-rendering="crispEdges"><path d="M4 0h8v2h6v2h4v4h-22v-4h2v-2h2z" fill="var(--cloud)"/></svg>`;
 $("clouds").innerHTML=[[.08,1.2,95,10],[.2,.8,130,60],[.32,1,160,110],[.14,.6,110,30]].map(([t,sc,dur,del])=>`<div class="cl" style="top:${t*100}%;width:${132*sc|0}px;height:${48*sc|0}px;animation-duration:${dur}s;animation-delay:-${del}s">${cloudSvg}</div>`).join("");
@@ -412,10 +483,13 @@ $("chips").innerHTML=[["Kotlin","#5fbf4a"],["Jetpack Compose","#4aa3ff"],["TypeS
 /* level map */
 const flagc=["#ff8fc7","#ef5a43","#2f9e5b","#3b82c4","#e07a3f","#9b7fd1","#8a7da0"];
 $("map").style.setProperty("--n",D.jornada.length);
-$("map").innerHTML=D.jornada.map((j,i)=>`<div class="lvl${j.futuro?" fut":""}" style="--k:${flagc[i%flagc.length]}"><div class="node">${j.futuro?"?":i+1}</div><div><time>${E(j.quando)}</time><h3>${E(j.titulo)}</h3><p>${E(j.texto)}</p></div></div>`).join("");
+const hereI=D.jornada.map(j=>!j.futuro).lastIndexOf(true);
+$("map").innerHTML=D.jornada.map((j,i)=>`<div class="lvl rv${j.futuro?" fut":""}${i===hereI?" here":""}" style="--k:${flagc[i%flagc.length]};--d:${(i*.07).toFixed(2)}s"><div class="node">${i===hereI?`<svg viewBox="0 0 12 16" shape-rendering="crispEdges" aria-hidden="true">${sprite}</svg>`:j.futuro?"?":i+1}</div><div><time>${E(j.quando)}</time><h3>${E(j.titulo)}</h3><p>${E(j.texto)}</p>${i===hereI?'<span class="here-t">▲ VOCÊ ESTÁ AQUI</span>':""}</div></div>`).join("");
 
 /* console + cartridges */
 let sel=0,filt="Todos";
+const qid=new URLSearchParams(location.search).get("p"),qi=P.findIndex(p=>p.id===qid);if(qi>=0)sel=qi;
+const seen=new Set();
 const art=(p,cls)=>p.banner?`<img class="bn${p.pixel?" pix":""}" src="${E(p.banner)}" alt="" loading="lazy">`:p.icone?`<img class="ic${p.pixel?" pix":""}" src="${E(p.icone)}" alt="" loading="lazy">`:`<span class="${cls}">${E(PF.iniciais(p.nome))}</span>`;
 $("shelf").innerHTML=P.map((p,i)=>`<div class="cartw" data-t="${E(p.tipo)}"><span class="sel">▼ NO CONSOLE</span><button class="cart" style="--c:${p.cor}" data-i="${i}" aria-pressed="false"><div class="label"><div class="art checker">${art(p,"")}</div><div class="t"><span class="cnum">#${String(i+1).padStart(2,"0")}</span><h3>${E(p.nome)}</h3><small>${E(p.tipo)} · ${E(p.plataforma)}</small><span class="badge s-${p.status}"><i></i>${E(p.statusTexto)}</span></div></div></button></div>`).join("");
 const tipos=["Todos",...new Set(P.map(p=>p.tipo))];
@@ -424,7 +498,7 @@ drawTabs();
 $("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;filt=b.dataset.f;drawTabs();blip(440);document.querySelectorAll(".cartw").forEach(c=>c.hidden=filt!=="Todos"&&c.dataset.t!==filt)});
 $("dots").innerHTML=P.map(()=>"<b></b>").join("");
 function show(flash){
-  const p=P[sel];
+  const p=P[sel];seen.add(sel);if(seen.size===P.length)unlock("todos");
   $("screen").style.setProperty("--c",p.cor);
   $("scr").innerHTML=`<div class="art checker">${art(p,"ini")}<span class="tagst">#${String(sel+1).padStart(2,"0")}</span></div><div class="menu"><b>${E(p.nome)}</b><small>${E(p.tipo)} · ${E(p.statusTexto)}</small><em>▶ A</em></div>`;
   if(flash&&!RM){const f=$("fl");f.classList.remove("on");void f.offsetWidth;f.classList.add("on")}
@@ -435,7 +509,7 @@ function show(flash){
   w.style.setProperty("--c",p.cor);
   const vis=p.telas.length?p.telas.map(t=>`<div class="ph"><img src="${E(t)}" alt="Tela de ${E(p.nome)}" loading="lazy"${p.pixel?' class="pix"':""}></div>`).join("")+`<figcaption>Telas reais da Google Play · clique para ampliar</figcaption>`:p.banner?`<img class="wide${p.pixel?" pix":""}" src="${E(p.banner)}" alt="Destaque de ${E(p.nome)}">`:`<div class="big checker">${p.icone?`<img src="${E(p.icone)}" alt=""${p.pixel?' class="pix"':""}>`:`<span style="font:700 72px 'Pixelify Sans';color:#fff">${E(PF.iniciais(p.nome))}</span>`}</div>`;
   const facts=[["Tipo",p.tipo],["Plataforma",p.plataforma],["Ano",p.ano||"—"],["Tecnologias",p.tech.length]];
-  w.innerHTML=`<div class="bar"><span>#${String(sel+1).padStart(2,"0")} · ${E(p.nome)}</span><button data-go="-1" aria-label="Projeto anterior">◀</button><button data-go="1" aria-label="Próximo projeto">▶</button></div>
+  w.innerHTML=`<div class="bar"><span>#${String(sel+1).padStart(2,"0")} · ${E(p.nome)}</span><button class="cp" data-cp aria-label="Copiar o link deste projeto">LINK</button><button data-go="-1" aria-label="Projeto anterior">◀</button><button data-go="1" aria-label="Próximo projeto">▶</button></div>
   <div class="body"><div><h3>${p.icone?`<img src="${E(p.icone)}" alt=""${p.pixel?' class="pix"':""}>`:""}${E(p.nome)}</h3>
   <dl class="facts">${facts.map(([k,v])=>`<div><dt>${k}</dt><dd>${E(v)}</dd></div>`).join("")}</dl>
   <span class="badge s-${p.status}"><i></i>${E(p.statusTexto)}</span>
@@ -443,31 +517,40 @@ function show(flash){
   <div class="tags">${p.tech.map(t=>`<span>${E(t)}</span>`).join("")}</div>${ls.map((l,i)=>`<a class="btn${i?" w":""}" href="${E(l.u)}">${i?"":"▶ "}${E(l.t)}</a>`).join("")}</div>
   <div class="shots">${vis}</div></div>`;
 }
-const go=n=>{sel=(sel+n+P.length)%P.length;show(true);blip(n>0?660:500)};
+const pick=i=>{sel=(i+P.length)%P.length;show(true);unlock("start");try{history.replaceState(null,"","?p="+P[sel].id+location.hash)}catch(e){}};
+const go=n=>{pick(sel+n);blip(n>0?660:500)};
+/* screenshot gallery */
+let zl=[],zi=0;
+const zshow=()=>{$("zimg").src=zl[zi];$("zimg").alt=`Tela ${zi+1} de ${P[sel].nome}`;$("zn").textContent=`${zi+1}/${zl.length}`;$("zoom").querySelector(".znav").hidden=zl.length<2};
+const zgo=n=>{zi=(zi+n+zl.length)%zl.length;zshow();blip(600,.04)};
+$("zprev").onclick=()=>zgo(-1);$("znext").onclick=()=>zgo(1);
 const open=()=>{$("detail").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});blip(880,.1)};
 document.addEventListener("click",e=>{
-  const c=e.target.closest(".cart");if(c){sel=+c.dataset.i;show(true);blip(760);return}
+  const c=e.target.closest(".cart");if(c){pick(+c.dataset.i);blip(760);return}
+  if(e.target.closest("[data-cp]")){const u=location.origin+location.pathname+"?p="+P[sel].id;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast("LINK DO CARTUCHO COPIADO",1800),()=>toast(E(u),4000));blip(990);return}
   if(e.target.closest(".openit")){open();return}
   const g=e.target.closest("[data-go]");if(g){go(+g.dataset.go);return}
-  const im=e.target.closest(".ph img");if(im){$("zimg").src=im.src;$("zimg").alt=im.alt;$("zoom").showModal()}
+  const im=e.target.closest(".ph img");if(im){zl=P[sel].telas;zi=Math.max(0,[...document.querySelectorAll(".ph img")].indexOf(im));zshow();$("zoom").showModal();unlock("lupa")}
 });
 $("zclose").onclick=()=>$("zoom").close();
 $("zoom").addEventListener("click",e=>{if(e.target===$("zoom"))$("zoom").close()});
 show(false);
+if(qi>=0&&!location.hash)addEventListener("load",()=>setTimeout(()=>$("detail").scrollIntoView({block:"start",behavior:RM?"auto":"smooth"}),RM?0:1250));
 /* boot screen */
 if(RM)$("boot").remove();else setTimeout(()=>{const b=$("boot");b.classList.add("out");setTimeout(()=>b.remove(),300)},1150);
 
 /* keyboard + secret code */
 const code=["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];let ci=0;
 document.addEventListener("keydown",e=>{
-  if(e.target.closest("input,textarea")||$("zoom").open)return;
+  if($("zoom").open){if(e.key==="ArrowRight")zgo(1);if(e.key==="ArrowLeft")zgo(-1);return}
+  if(e.target.closest("input,textarea")||$("trofd").open)return;
   const k=e.key.length===1?e.key.toLowerCase():e.key;
   ci=k===code[ci]?ci+1:(k===code[0]?1:0);
   if(ci===code.length){ci=0;secret();return}
   if(k==="ArrowRight")go(1);if(k==="ArrowLeft")go(-1);
 });
 function secret(){
-  const t=document.createElement("div");t.className="toast";t.textContent="+30 VIDAS! VOCÊ ACHOU O SEGREDO";document.body.append(t);setTimeout(()=>t.remove(),2200);
+  toast("+30 VIDAS! VOCÊ ACHOU O SEGREDO",2200);unlock("konami");
   [523,659,784,1047].forEach((f,i)=>setTimeout(()=>blip(f,.1),i*90));
   if(RM)return;
   for(let i=0;i<28;i++){const c=document.createElement("i");c.className="coinfx";c.style.left=Math.random()*100+"vw";c.style.animationDelay=Math.random()*.6+"s";document.body.append(c);setTimeout(()=>c.remove(),2400)}
@@ -480,7 +563,7 @@ const n=f=>P.filter(f).length,live=n(p=>p.status==="loja"||p.status==="teste");
 const stats=[["Android",n(p=>p.plataforma==="Android"),"#5fbf4a"],["Jogos",n(p=>p.tipo==="Jogo"),"#ef5a43"],["Apps",n(p=>p.tipo==="App"),"#4aa3ff"],["No ar",live,"#ffcf4a"]];
 $("stats").innerHTML=stats.map(([t,v,c])=>`<div class="stat" style="--c:${c}"><span>${t}</span><span class="bar">${Array.from({length:P.length},(_,i)=>`<b class="${i<v?"on":""}"></b>`).join("")}</span><em>${v}</em></div>`).join("");
 $("xp").style.transform=`scaleX(${live/P.length})`;$("xpn").textContent=`${live}/${P.length} no ar`;
-const trophy=`<svg viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 1h6v4h-1v1h-1v1h1v1h1v1h-6v-1h1v-1h1v-1h-1v-1h-1z" fill="#ffcf4a"/><path d="M0 2h2v2h-1v-1h-1zM8 2h2v1h-1v1h-1z" fill="#ffcf4a"/><path d="M3 2h1v2h-1z" fill="#fff3b0"/><path d="M2 8h6v1h-6z" fill="#d99a1a"/></svg>`;
+const trophy=TROF;
 $("ach").innerHTML=D.formacao.map(f=>`<div>${trophy}<span><b>CONQUISTA DESBLOQUEADA</b>${E(f.titulo)} · ${E(f.lugar)}</span></div>`).join("");
 $("bio").innerHTML=d.sobre.map(t=>`<p>${E(t)}</p>`).join("");
 $("proc").innerHTML=D.processo.map(s=>`<li><i>✓</i><span><strong>${E(s.etapa)}</strong><br>${E(s.sai)}</span></li>`).join("");
@@ -493,16 +576,20 @@ const icons=[
  `<path d="M3 1h1v1h1v1h1v1h1v1h1v1h1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1z" fill="#ffcf4a"/><path d="M3 1h1v10h-1z" fill="#d99a1a"/>`,
  `<path d="M8 0h2v2h2v2h-2v1h-1v1h-1v1h-1v1h-1v1h-1v1h-1v1h-2v-2h1v-1h1v-1h1v-1h1v-1h1v-1h1v-1h1z" fill="#ff8fc7"/><path d="M0 10h2v2h-2z" fill="#24172e"/>`
 ];
-$("inv").innerHTML=D.habilidades.map((h,i)=>`<div class="slot"><h4><svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">${icons[i%icons.length]}</svg>${E(h.area)}<small>×${h.itens.length}</small></h4><ul>${h.itens.map(x=>`<li>${E(x)}</li>`).join("")}</ul></div>`).join("");
+$("inv").innerHTML=D.habilidades.map((h,i)=>`<div class="slot rv" style="--d:${(i%3*.08).toFixed(2)}s"><h4><svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">${icons[i%icons.length]}</svg>${E(h.area)}<small>×${h.itens.length}</small></h4><ul>${h.itens.map(x=>`<li>${E(x)}</li>`).join("")}</ul></div>`).join("");
 
 /* footer */
 $("fb").innerHTML=`<a class="btn" href="mailto:${E(d.email)}">✉ E-mail</a><a class="btn w" href="${E(d.github)}">GitHub</a><a class="btn w" href="${E(d.linkedin)}">LinkedIn</a><a class="btn w" href="${E(d.estudio.url)}">${E(d.estudio.nome)}</a>`;
 $("credits").innerHTML=`<div><b>DIREÇÃO, DESIGN E CÓDIGO</b>${E(d.nome)}</div><div><b>ESTÚDIO</b><a href="${E(d.estudio.url)}">${E(d.estudio.nome)}</a>, apps e jogos para Android</div><div><b>FEITO COM</b>HTML, CSS e JavaScript puros · Pixelify Sans e Rubik</div>`;
 let cnt=9,timer=null;
 const tick=()=>{cnt=cnt>0?cnt-1:9;$("count").textContent=cnt};
-const fio=new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v&&!timer&&!RM)timer=setInterval(tick,1000);if(!v&&timer){clearInterval(timer);timer=null}});fio.observe($("contato"));
+const fio=new IntersectionObserver(es=>{const v=es[0].isIntersecting;if(v)unlock("fim");if(v&&!timer&&!RM)timer=setInterval(tick,1000);if(!v&&timer){clearInterval(timer);timer=null}});fio.observe($("contato"));
 /* pause clouds and show the back-to-top button when the hero leaves the screen */
 const hio=new IntersectionObserver(es=>{const v=es[0].isIntersecting;$("clouds").style.visibility=v?"":"hidden";$("clouds").style.animationPlayState=v?"":"paused";document.querySelectorAll(".cl").forEach(c=>c.style.animationPlayState=v?"running":"paused");$("totop").classList.toggle("on",!v)});hio.observe(document.querySelector(".scene"));
+/* reveal on scroll */
+const rvs=document.querySelectorAll(".rv");
+if(RM||!("IntersectionObserver" in window))rvs.forEach(el=>el.classList.add("vis"));
+else{const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("vis");rio.unobserve(e.target)}}),{rootMargin:"0px 0px -6% 0px"});rvs.forEach(el=>rio.observe(el))}
 }
 </script>
 </body>

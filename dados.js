@@ -95,19 +95,6 @@ window.PORTFOLIO = {
       links: [{ t: "Baixar", u: "https://github.com/BronoDev/idlehub-releases/releases/latest" }]
     },
     {
-      id: "chatleve", nome: "Chat Leve", tipo: "Extensão", plataforma: "Chrome · Firefox · Opera GX", ano: 2026,
-      status: "loja", statusTexto: "Código aberto", cor: "#a78bfa",
-      resumo: "Extensão que organiza chats da Twitch e lives da Kick em abas leves e silenciosas, com fila, limites e checklist de bônus.",
-      destaques: [
-        "Abre só o popout oficial de chat da Twitch, numa aba inativa e sem som",
-        "Painel com fila de canais, limites de consumo e leituras de pontos",
-        "Pacotes para Chrome, Edge, Opera GX e Firefox, sem servidor próprio"
-      ],
-      tech: ["JavaScript", "WebExtensions", "Manifest V3"],
-      icone: "", banner: "img/chatleve-s1.webp", telas: [],
-      repo: "https://github.com/BronoDev/farm-pontos-twitch-kick", links: []
-    },
-    {
       id: "cofrinho", nome: "Cofrinho", tipo: "App", plataforma: "Android", ano: 2026,
       status: "breve", statusTexto: "Em breve na Google Play", cor: "#c8604f",
       resumo: "Finanças pessoais num cantinho aconchegante: gastos, orçamentos, metas, cartões e lembretes, tudo guardado só no celular.",
@@ -165,57 +152,6 @@ window.PORTFOLIO = {
       tech: ["Android", "Play Games", "AdMob"],
       icone: "img/pixelhorde-icon.png", banner: "", telas: [], pixel: true,
       links: [{ t: "Página do jogo", u: "https://azukipixel.github.io/pixelhorde/" }]
-    },
-    {
-      id: "mcpanel", nome: "mc-panel", tipo: "Web", plataforma: "Node.js", ano: 2026,
-      status: "dev", statusTexto: "Código aberto", cor: "#5fa33b",
-      resumo: "Painel web para criar e gerenciar servidores de Minecraft, com plugins e mods instalados direto do navegador.",
-      destaques: [
-        "Cria servidores de 8 softwares (Vanilla, Paper, Folia, Purpur, Fabric, Quilt, Forge, NeoForge) pelas APIs oficiais",
-        "Instala plugins e mods do Modrinth, SpigotMC, Hangar e CurseForge",
-        "Console ao vivo, arquivos, backups e jogadores pelo navegador"
-      ],
-      tech: ["Node.js", "JavaScript", "WebSocket"],
-      icone: "", banner: "", telas: [],
-      repo: "https://github.com/BronoDev/mc-panel", links: []
-    },
-    {
-      id: "valdoria", nome: "Reinos de Valdoria", tipo: "Jogo", plataforma: "Navegador", ano: 2026,
-      status: "dev", statusTexto: "Protótipo em desenvolvimento", cor: "#b8862e",
-      resumo: "MMORPG isométrico para navegador com servidor autoritativo e cliente substituível: back-end .NET, clientes 2D e 3D e site institucional.",
-      destaques: [
-        "Uma interface, duas engines: os mesmos painéis em DOM puro servem o cliente Phaser 2D e o PlayCanvas 3D",
-        "Servidor como única fonte de verdade, com pathfinding A* e dano calculados no back-end",
-        "Mapas, skills, itens e missões em JSON: dá para balancear sem recompilar"
-      ],
-      tech: ["C#", ".NET 9", "TypeScript", "Phaser", "PlayCanvas", "PostgreSQL", "Redis", "Docker"],
-      icone: "", banner: "", telas: [],
-      repo: "https://github.com/BronoDev/MMO-RPG-REINOS-DE-VALDORIA", links: []
-    },
-    {
-      id: "login", nome: "base-login-php-multi", tipo: "Web", plataforma: "PHP", ano: 2026,
-      status: "loja", statusTexto: "Código aberto · v0.1", cor: "#7a6fb0",
-      resumo: "Base de autenticação multiusuário em PHP puro, com login, perfil e painel administrativo prontos para reaproveitar.",
-      destaques: [
-        "Sessão que avisa 30 s antes de cair, com keepalive e renovação sem recarregar",
-        "bcrypt custo 12, CSRF em todos os POSTs e rate limiting no login",
-        "Painel admin com busca, filtro por perfil e histórico de IPs"
-      ],
-      tech: ["PHP 8", "PDO", "MySQL", "JavaScript"],
-      icone: "", banner: "", telas: [],
-      repo: "https://github.com/BronoDev/base-login-php-multi", links: []
-    },
-    {
-      id: "triagem", nome: "Triagem e agendamento em saúde", tipo: "UX", plataforma: "Case de UX", ano: null,
-      status: "case", statusTexto: "Estudo de caso", cor: "#2a9d8f",
-      resumo: "Fluxo de triagem por sintomas com agendamento e lembretes, para reduzir encaminhamento errado e faltas em planos de saúde.",
-      destaques: [
-        "Pesquisa com usuários e mapa da jornada",
-        "Fluxo de triagem que encaminha para a especialidade certa",
-        "Protótipo navegável com agendamento e lembretes"
-      ],
-      tech: ["Figma", "UX Research", "Prototipagem"],
-      icone: "", banner: "", telas: [], links: []
     }
   ]
 };

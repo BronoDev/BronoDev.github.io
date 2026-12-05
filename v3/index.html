@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BronoDev · Vitrine</title>
+<meta name="description" content="Portfólio de Bruno Bruneli de Souza (BronoDev): apps Android, jogos, web e UX.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, a product launch for a mobile maker
+   IDEA a shop window of real phones: the apps are shown running, not described
+   PICTURE a fan of three handsets with real store screenshots, on a deep green field
+   COLOUR deep green #0d3b2e field, pure white ground, lime #c6f36b accent, each project's own colour on its row
+   TYPE Sora 800 + Inter
+   LAYOUT laptop: title left, phone fan right on the green band; phone: title, then the fan cropped beneath */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1110);--ink:light-dark(#0b1712,#eef5f1);--soft:light-dark(#52605a,#a6b5ae);--field:#0d3b2e;--lime:#c6f36b;--card:light-dark(#f3f6f4,#141c1a);--hair:light-dark(#e2e8e5,#24302c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Inter",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%}
+.band{padding-block:clamp(36px,5vw,80px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Sora",sans-serif;letter-spacing:-.02em;line-height:1.05}
+.top{background:var(--field);color:#eef7f2;overflow:hidden}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px max(5vw,16px);max-width:1340px;margin:0 auto}
+nav b{font:800 20px "Sora"}
+nav div{display:flex;gap:18px;flex-wrap:wrap;font-weight:500}
+nav a{text-decoration:none;opacity:.85}nav a:hover{opacity:1;color:var(--lime)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:center;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px) 0}
+.hero h1{font-size:clamp(40px,5.6vw,72px);margin:0 0 18px;font-weight:800}
+.hero p{font-size:18px;max-width:46ch;color:#cfe3d9;margin:0 0 24px}
+.pill{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;padding:6px 12px;border-radius:99px;background:#ffffff14;margin-bottom:18px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--lime)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.b{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;font-weight:600;text-decoration:none;border:1.5px solid currentColor}
+.b.go{background:var(--lime);color:#0d2a1f;border-color:var(--lime)}
+.b:hover{filter:brightness(1.1)}
+.fan{position:relative;height:clamp(420px,46vw,600px)}
+.phone{position:absolute;bottom:-60px;width:clamp(170px,17vw,240px);aspect-ratio:9/19;border-radius:34px;background:#0a0f0d;padding:9px;box-shadow:0 30px 60px -20px #0008,inset 0 0 0 2px #2c3833}
+.phone::before{content:"";position:absolute;top:16px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#1b2420;z-index:2}
+.phone .scr{width:100%;height:100%;border-radius:26px;overflow:hidden;background:#222}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.fan .phone:nth-child(1){left:6%;transform:rotate(-9deg);bottom:-90px}
+.fan .phone:nth-child(2){left:50%;margin-left:calc(clamp(170px,17vw,240px)/-2);z-index:2;bottom:-30px}
+.fan .phone:nth-child(3){right:6%;transform:rotate(9deg);bottom:-90px}
+.px{image-rendering:pixelated}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:1240px;margin:0 auto;padding:28px max(5vw,16px) 0}
+.stats div{border-top:1px solid var(--hair);padding-top:10px}
+.stats b{font:800 clamp(30px,4vw,44px)/1 "Sora";display:block}
+.stats span{color:var(--soft);font-size:14px}
+h2{font-size:clamp(30px,4vw,48px);margin:0 0 10px}
+.lead{color:var(--soft);font-size:18px;max-width:60ch;margin:0 0 34px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:-14px 0 28px}
+.filters button{font:600 14px "Inter";min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--hair);background:var(--card);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(24px,3vw,40px);border-radius:28px;background:var(--card);margin-bottom:22px;overflow:hidden}
+.proj:nth-child(even) .vis{order:2}
+.vis{position:relative;min-height:340px;border-radius:20px;background:var(--c);display:flex;align-items:flex-end;justify-content:center;gap:14px;padding:26px 18px 0;overflow:hidden}
+.vis .phone{position:relative;bottom:auto;width:clamp(130px,14vw,180px);margin-bottom:-50px}
+.vis .phone:nth-child(2){margin-bottom:-14px}
+.vis .browser{width:100%;max-width:520px;border-radius:12px 12px 0 0;background:#0a0f0d;padding:28px 0 0;position:relative;box-shadow:0 20px 40px -18px #0007}
+.vis .browser::before{content:"● ● ●";position:absolute;top:6px;left:12px;color:#5b6862;font-size:11px;letter-spacing:2px}
+.vis .browser img{display:block;width:100%}
+.vis .mark{align-self:center;margin-bottom:26px;width:150px;height:150px;border-radius:36px;background:#ffffff26;display:grid;place-items:center;font:800 56px "Sora";color:#fff;box-shadow:inset 0 0 0 2px #ffffff40}
+.vis .mark img{width:100%;height:100%;border-radius:36px}
+.meta{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.meta img,.meta .ic{width:56px;height:56px;border-radius:14px;flex:none}
+.meta .ic{display:grid;place-items:center;background:var(--c);color:#fff;font:800 20px "Sora"}
+.meta h3{font-size:clamp(24px,2.6vw,32px);margin:0}
+.meta span{color:var(--soft);font-size:14px}
+.st{display:inline-block;font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) 18%,transparent);color:light-dark(color-mix(in srgb,var(--c) 70%,#000),color-mix(in srgb,var(--c) 60%,#fff));margin-bottom:12px}
+.proj ul{padding-left:1.1em;margin:0 0 16px}.proj li{margin:5px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:99px;border:1px solid var(--hair)}
+.proj .b{border-color:var(--ink)}.proj .b.go{background:var(--ink);color:var(--bg)}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.steps{display:grid;gap:12px}
+.steps div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;padding:14px;border-radius:16px;background:var(--card)}
+.steps b{width:44px;height:44px;border-radius:50%;background:var(--field);color:var(--lime);display:grid;place-items:center;font:800 18px "Sora"}
+.steps h3{margin:2px 0;font-size:17px}.steps p{margin:0;color:var(--soft);font-size:15px}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.skills div{padding:16px;border-radius:16px;border:1px solid var(--hair)}
+.skills h3{margin:0 0 6px;font-size:16px}.skills p{margin:0;color:var(--soft);font-size:15px}
+footer{background:var(--field);color:#eef7f2;text-align:left}
+footer h2{font-size:clamp(34px,5vw,60px)}
+footer .vs{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap;opacity:.85}
+@media(max-width:880px){.hero,.proj,.about{grid-template-columns:1fr}.proj:nth-child(even) .vis{order:0}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.fan{height:400px}.phone{width:160px}.fan .phone:nth-child(2){margin-left:-80px}}
+@media(max-width:520px){.skills{grid-template-columns:1fr}.fan .phone:nth-child(1){left:-4%}.fan .phone:nth-child(3){right:-4%}.vis .phone:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<div class="top">
+  <nav><b>BronoDev</b><div><a href="#projetos">Projetos</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a><a href="../">Versões</a></div></nav>
+  <div class="hero">
+    <div style="padding-bottom:40px"><span class="pill"><i></i><span id="disp"></span></span><h1 id="nome"></h1><p id="resumo"></p><div class="btns"><a class="b go" href="#projetos">Ver projetos</a><a class="b" id="mail">Falar comigo</a></div></div>
+    <div class="fan" id="fan" aria-hidden="true"></div>
+  </div>
+</div>
+<div class="stats" id="stats"></div>
+<section class="band" id="projetos"><div class="in">
+  <h2>Apps, jogos e ferramentas</h2>
+  <p class="lead">Do código à ficha da loja, cada projeto foi feito por mim de ponta a ponta. Os mais recentes primeiro.</p>
+  <div class="filters" id="filters"></div>
+  <div id="list"></div>
+</div></section>
+<section class="band" id="sobre" style="padding-top:0"><div class="in">
+  <div class="about"><div><h2>Sobre mim</h2><div id="sobre-tx" style="font-size:17px"></div></div><div class="steps" id="steps"></div></div>
+  <div class="skills" id="skills"></div>
+</div></section>
+<footer class="band" id="contato"><div class="in"><h2>Tem um app em mente?</h2><p style="font-size:18px;max-width:52ch;color:#cfe3d9">Posso cuidar da pesquisa, do design e do código, e levar até a loja.</p><div class="btns" id="fb"></div>
+<div class="vs">Outras versões: <a href="../v1/">1</a><a href="../v2/">2</a><a href="../v3/">3</a><a href="../v4/">4</a><a href="../v5/">5</a></div></div></footer>
+<script src="../dados.js"></script>
+<script>
+{
+const D=window.PORTFOLIO,d=D.dev,E=PF.esc,R="../",C=PF.contagem(),$=id=>document.getElementById(id);
+$("nome").textContent=d.nome;$("resumo").textContent=d.resumo;$("disp").textContent="Disponível para freelas";
+$("mail").href="mailto:"+d.email;
+const phone=(src,px)=>`<div class="phone"><div class="scr"><img src="${R+src}" alt="" loading="lazy"${px?' class="px"':""}></div></div>`;
+const withShots=D.projetos.filter(p=>p.telas.length);
+const pick=[withShots[1],withShots[0],withShots[2]].filter(Boolean);
+$("fan").innerHTML=pick.map(p=>phone(p.telas[0],p.pixel)).join("");
+$("stats").innerHTML=[[C.total,"projetos no portfólio"],[C.android,"apps e jogos Android"],[C.publicados,"publicados"],[C.tech,"tecnologias"]].map(([n,t])=>`<div><b>${n}</b><span>${t}</span></div>`).join("");
+const tipos=["Todos",...new Set(D.projetos.map(p=>p.tipo))];let f="Todos";
+function vis(p){
+  if(p.telas.length)return p.telas.slice(0,3).map(t=>phone(t,p.pixel)).join("");
+  if(p.banner)return `<div class="browser"><img src="${R+p.banner}" alt="Tela de ${E(p.nome)}" loading="lazy"></div>`;
+  return `<div class="mark">${p.icone?`<img src="${R+p.icone}" alt=""${p.pixel?' class="px"':""}>`:E(PF.iniciais(p.nome))}</div>`;
+}
+function list(){
+  $("filters").innerHTML=tipos.map(t=>`<button aria-pressed="${t===f}" data-f="${E(t)}">${E(t)}</button>`).join("");
+  $("list").innerHTML=D.projetos.filter(p=>f==="Todos"||p.tipo===f).map(p=>{const ls=PF.todosLinks(p);return `<article class="proj" style="--c:${p.cor}">
+  <div class="vis">${vis(p)}</div>
+  <div><div class="meta">${p.icone?`<img src="${R+p.icone}" alt=""${p.pixel?' class="px"':""}>`:`<span class="ic">${E(PF.iniciais(p.nome))}</span>`}<div><h3>${E(p.nome)}</h3><span>${E(p.tipo)} · ${E(p.plataforma)}${p.ano?" · "+p.ano:""}</span></div></div>
+  <span class="st">${E(p.statusTexto)}</span>
+  <p style="font-size:17px;margin:0 0 12px">${E(p.resumo)}</p>
+  <ul>${p.destaques.map(x=>`<li>${E(x)}</li>`).join("")}</ul>
+  <div class="tags">${p.tech.map(t=>`<span>${E(t)}</span>`).join("")}</div>
+  ${ls.length?`<div class="btns">${ls.map((l,i)=>`<a class="b${i?"":" go"}" href="${E(l.u)}">${E(l.t)}</a>`).join("")}</div>`:""}</div></article>`}).join("");
+}
+$("filters").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){f=b.dataset.f;list()}});
+list();
+$("sobre-tx").innerHTML=d.sobre.map(t=>`<p>${E(t)}</p>`).join("");
+$("steps").innerHTML=D.processo.map((s,i)=>`<div><b>${i+1}</b><span><h3>${E(s.etapa)}</h3><p>${E(s.sai)}</p></span></div>`).join("");
+$("skills").innerHTML=D.habilidades.map(h=>`<div><h3>${E(h.area)}</h3><p>${h.itens.map(E).join(" · ")}</p></div>`).join("");
+$("fb").innerHTML=`<a class="b go" href="mailto:${E(d.email)}">${E(d.email)}</a><a class="b" href="${E(d.github)}">GitHub</a><a class="b" href="${E(d.linkedin)}">LinkedIn</a>`;
+}
+</script>
+</body>
+</html>
